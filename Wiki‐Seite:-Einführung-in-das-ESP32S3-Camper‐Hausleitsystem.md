@@ -1,4 +1,4 @@
-Wiki-Seite: Einführung in das ESP32S3 Camper-Hausleitsystem
+
 Überblick
 Das ESP32S3 Camper-Hausleitsystem ist ein vielseitiges und integriertes System, das speziell für den Einsatz in einem Camper entwickelt wurde. Es ermöglicht die Integration in ein Hausleitsystem und verwendet MQTT zur Kommunikation, um Daten zu senden und Befehle zu empfangen.
 
