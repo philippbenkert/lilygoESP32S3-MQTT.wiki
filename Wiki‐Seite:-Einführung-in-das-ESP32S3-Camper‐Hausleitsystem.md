@@ -37,45 +37,47 @@ In diesem Wiki werden Sie eine detaillierte Übersicht über das System, seine F
 
 ---
 
+
+
 ### Systemübersicht
 
-Kommunikation:
+1. **Kommunikation:**
+    - **WiFi:** Verbindung zum lokalen Netzwerk.
+    - **MQTT (PubSubClient):** Für die Kommunikation mit anderen Geräten oder Servern.
+    - **OTA (Over-The-Air):** Ermöglicht das Hochladen von Firmware über das Netzwerk.
+    - **WebServer:** Lokaler Server für die Einstellungsseite.
 
-WiFi: Verbindung zum lokalen Netzwerk.
-MQTT (PubSubClient): Für die Kommunikation mit anderen Geräten oder Servern.
-OTA (Over-The-Air): Ermöglicht das Hochladen von Firmware über das Netzwerk.
-WebServer: Lokaler Server für die Einstellungsseite.
-Sensoren:
+2. **Sensoren:**
+    - **GPS (Adafruit_GPS):** Erfasst GPS-Daten.
+    - **Drucksensor:** Erfasst den Wasserdruck.
+    - **Temperatursensor (DS18B20):** Erfasst die Temperatur.
 
-GPS (Adafruit_GPS): Erfasst GPS-Daten.
-Drucksensor: Erfasst den Wasserdruck.
-Temperatursensor (DS18B20): Erfasst die Temperatur.
-Aktuatoren:
+3. **Aktuatoren:**
+    - **Shift Register (ShiftRegister74HC595):** Steuert mehrere Relais.
+    - **Solid State Relais (SSR):** Steuert die Heizung.
+    - **Relais:** Steuert verschiedene Geräte wie Wasserversorgung, Boilerheizung, UVC-Licht, Kühlschränke und Inverter.
 
-Shift Register (ShiftRegister74HC595): Steuert mehrere Relais.
-Solid State Relais (SSR): Steuert die Heizung.
-Relais: Steuert verschiedene Geräte wie Wasserversorgung, Boilerheizung, UVC-Licht, Kühlschränke und Inverter.
-Speicher:
+4. **Speicher:**
+    - **Preferences:** Speichert Einstellungen wie SSID, Passwort und MinDruck.
 
-Preferences: Speichert Einstellungen wie SSID, Passwort und MinDruck.
-Logik:
+5. **Logik:**
+    - **Kalman-Filter:** Glättet GPS-Daten.
+    - **Wasser- und Heizungsmanagement:** Steuert die Wasserversorgung und die Heizung basierend auf dem Wasserdruck.
+    - **Alarm:** Sendet einen Alarm, wenn der Wasserdruck zu niedrig ist.
 
-Kalman-Filter: Glättet GPS-Daten.
-Wasser- und Heizungsmanagement: Steuert die Wasserversorgung und die Heizung basierend auf dem Wasserdruck.
-Alarm: Sendet einen Alarm, wenn der Wasserdruck zu niedrig ist.
-Konstanten und Variablen:
+6. **Konstanten und Variablen:** 
+    - Speichern von Einstellungen, Zuständen und anderen Daten.
 
-Speichern von Einstellungen, Zuständen und anderen Daten.
-Funktionen:
+7. **Funktionen:**
+    - **setup() und loop():** Hauptfunktionen des Arduino-Codes.
+    - **callback():** Wird aufgerufen, wenn eine MQTT-Nachricht empfangen wird.
+    - **sendData():** Sendet GPS-Daten über MQTT.
+    - **berechneUndSendeDruck():** Berechnet den Wasserdruck und sendet ihn über MQTT.
+    - **manageWaterAndHeating():** Steuert die Wasserversorgung und die Heizung.
+    - **handleGPSData():** Verarbeitet GPS-Daten.
+    - **setup_wifi():** Verbindet das Gerät mit dem WiFi-Netzwerk.
+    - **handleRoot():** Webserver-Handler für die Hauptseite.
 
-setup() und loop(): Hauptfunktionen des Arduino-Codes.
-callback(): Wird aufgerufen, wenn eine MQTT-Nachricht empfangen wird.
-sendData(): Sendet GPS-Daten über MQTT.
-berechneUndSendeDruck(): Berechnet den Wasserdruck und sendet ihn über MQTT.
-manageWaterAndHeating(): Steuert die Wasserversorgung und die Heizung.
-handleGPSData(): Verarbeitet GPS-Daten.
-setup_wifi(): Verbindet das Gerät mit dem WiFi-Netzwerk.
-handleRoot(): Webserver-Handler für die Hauptseite.
 Hinweis: Diese Übersicht ist eine vereinfachte Darstellung des bereitgestellten Codes und dient nur zur Veranschaulichung. Es gibt viele weitere Details im Code, die hier nicht dargestellt sind.
 ---
 
