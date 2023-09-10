@@ -78,7 +78,7 @@ In diesem Wiki werden Sie eine detaillierte Übersicht über das System, seine F
     - **setup_wifi():** Verbindet das Gerät mit dem WiFi-Netzwerk.
     - **handleRoot():** Webserver-Handler für die Hauptseite.
 
-Hinweis: Diese Übersicht ist eine vereinfachte Darstellung des bereitgestellten Codes und dient nur zur Veranschaulichung. Es gibt viele weitere Details im Code, die hier nicht dargestellt sind.
+
 ---
 
 ### Installation und Setup
