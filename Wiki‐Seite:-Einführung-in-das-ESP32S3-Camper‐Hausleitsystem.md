@@ -25,14 +25,58 @@
 
 ### Einführung
 
-Willkommen im Wiki des ESP32 Water Management Systems. Dieses System wurde entwickelt, um verschiedene Funktionen im Zusammenhang mit Wassermanagement, GPS-Tracking und Gerätesteuerung zu verwalten.
+Willkommen im Wiki des ESP32 Water Management Systems. In der heutigen Zeit, in der die Ressourcenknappheit und das Umweltbewusstsein immer mehr in den Vordergrund rücken, ist es von entscheidender Bedeutung, Technologien zu entwickeln, die eine effiziente und nachhaltige Nutzung von Ressourcen ermöglichen. Das ESP32 Water Management System ist ein solches Projekt, das darauf abzielt, die Verwaltung und Überwachung von Wassersystemen zu optimieren.
+
+Das System kombiniert modernste Technologie mit praktischen Anwendungen, um eine umfassende Lösung für die Herausforderungen im Bereich Wassermanagement zu bieten. Es nutzt den leistungsstarken ESP32 Mikrocontroller, um eine Vielzahl von Funktionen auszuführen, von der Datenerfassung über die Gerätesteuerung bis hin zur Kommunikation mit anderen Systemen über das MQTT-Protokoll.
+
+Ein weiteres herausragendes Merkmal dieses Systems ist die Integration eines GPS-Tracking-Moduls. Dies ermöglicht es dem System, genaue Standortdaten zu sammeln, was besonders nützlich ist, wenn es in mobilen Anwendungen oder in großflächigen Wassermanagementprojekten eingesetzt wird.
+
+Das ESP32 Water Management System ist nicht nur ein technisches Projekt, sondern auch ein Zeugnis für die Möglichkeiten, die sich eröffnen, wenn Technologie und Innovation auf reale Probleme angewendet werden. Es zeigt, wie durch den Einsatz von Technologie Wasserressourcen effizienter genutzt, verschwendetes Wasser reduziert und letztlich ein Beitrag zum Umweltschutz geleistet werden kann.
+
+In diesem Wiki werden Sie eine detaillierte Übersicht über das System, seine Funktionen, die Installation und Konfiguration sowie viele andere nützliche Informationen finden. Es dient als umfassender Leitfaden für alle, die das System nutzen, modifizieren oder einfach mehr darüber erfahren möchten.
 
 ---
 
-### Systemübersicht
+##Systemübersicht:
 
-Das ESP32 Water Management System bietet eine integrierte Lösung für die Überwachung und Steuerung von Wassersystemen. Es verwendet den ESP32 Mikrocontroller, um Daten von verschiedenen Sensoren zu sammeln, Relais zu steuern und Daten über MQTT zu senden und zu empfangen.
+Kommunikation:
 
+WiFi: Verbindung zum lokalen Netzwerk.
+MQTT (PubSubClient): Für die Kommunikation mit anderen Geräten oder Servern.
+OTA (Over-The-Air): Ermöglicht das Hochladen von Firmware über das Netzwerk.
+WebServer: Lokaler Server für die Einstellungsseite.
+Sensoren:
+
+GPS (Adafruit_GPS): Erfasst GPS-Daten.
+Drucksensor: Erfasst den Wasserdruck.
+Temperatursensor (DS18B20): Erfasst die Temperatur.
+Aktuatoren:
+
+Shift Register (ShiftRegister74HC595): Steuert mehrere Relais.
+Solid State Relais (SSR): Steuert die Heizung.
+Relais: Steuert verschiedene Geräte wie Wasserversorgung, Boilerheizung, UVC-Licht, Kühlschränke und Inverter.
+Speicher:
+
+Preferences: Speichert Einstellungen wie SSID, Passwort und MinDruck.
+Logik:
+
+Kalman-Filter: Glättet GPS-Daten.
+Wasser- und Heizungsmanagement: Steuert die Wasserversorgung und die Heizung basierend auf dem Wasserdruck.
+Alarm: Sendet einen Alarm, wenn der Wasserdruck zu niedrig ist.
+Konstanten und Variablen:
+
+Speichern von Einstellungen, Zuständen und anderen Daten.
+Funktionen:
+
+setup() und loop(): Hauptfunktionen des Arduino-Codes.
+callback(): Wird aufgerufen, wenn eine MQTT-Nachricht empfangen wird.
+sendData(): Sendet GPS-Daten über MQTT.
+berechneUndSendeDruck(): Berechnet den Wasserdruck und sendet ihn über MQTT.
+manageWaterAndHeating(): Steuert die Wasserversorgung und die Heizung.
+handleGPSData(): Verarbeitet GPS-Daten.
+setup_wifi(): Verbindet das Gerät mit dem WiFi-Netzwerk.
+handleRoot(): Webserver-Handler für die Hauptseite.
+Hinweis: Diese Übersicht ist eine vereinfachte Darstellung des bereitgestellten Codes und dient nur zur Veranschaulichung. Es gibt viele weitere Details im Code, die hier nicht dargestellt sind.
 ---
 
 ### Installation und Setup
