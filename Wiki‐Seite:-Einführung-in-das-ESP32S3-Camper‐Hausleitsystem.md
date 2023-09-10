@@ -1,30 +1,110 @@
+# ESP32 Water Management System: GitHub Wiki
 
-Überblick
-Das ESP32S3 Camper-Hausleitsystem ist ein vielseitiges und integriertes System, das speziell für den Einsatz in einem Camper entwickelt wurde. Es ermöglicht die Integration in ein Hausleitsystem und verwendet MQTT zur Kommunikation, um Daten zu senden und Befehle zu empfangen.
+## Inhaltsverzeichnis
 
-Hauptmerkmale
-WiFi-Verbindung: Automatische Verbindung zu einem vordefinierten WiFi-Netzwerk.
-MQTT-Integration: Ermöglicht die Kommunikation mit anderen Geräten und Systemen über einen MQTT-Broker.
-GPS-Tracking: Erfasst und verarbeitet Standortdaten in Echtzeit.
-Tankfüllstandsmessung: Verwendet einen 4-20mA 0-10kPa Drucksensor, um den Füllstand des Wassertanks zu überwachen.
-Steuerung von Aktoren: Mehrere Relais und ein SSR (Solid State Relay) ermöglichen die Steuerung von Geräten wie Wasserpumpen, Heizungen und Lichtern.
-OTA-Updates: Unterstützt Over-the-Air-Updates für einfache Firmware-Aktualisierungen.
-Sicherheitsfunktionen: Integrierte Sicherheitsüberprüfungen sorgen für einen sicheren Betrieb.
-MQTT-Integration
-Das System verwendet MQTT, um Daten zu senden und Befehle zu empfangen. Hier sind einige der Haupt-MQTT-Topics, die vom System verwendet werden:
+1. [Einführung](#einführung)
+2. [Systemübersicht](#systemübersicht)
+3. [Installation und Setup](#installation-und-setup)
+   - [Abhängigkeiten](#abhängigkeiten)
+   - [WiFi und MQTT Konfiguration](#wifi-und-mqtt-konfiguration)
+   - [GPS Modul Setup](#gps-modul-setup)
+4. [Funktionsweise](#funktionsweise)
+   - [WiFi Verbindung](#wifi-verbindung)
+   - [MQTT Kommunikation](#mqtt-kommunikation)
+   - [GPS Tracking](#gps-tracking)
+   - [Relaissteuerung](#relaissteuerung)
+   - [Temperatur- und Drucksensorik](#temperatur-und-drucksensorik)
+5. [Web-Interface](#web-interface)
+6. [MQTT Topics und Nachrichten](#mqtt-topics-und-nachrichten)
+7. [Fehlerbehebung](#fehlerbehebung)
+8. [Beitragen](#beitragen)
+9. [Lizenz](#lizenz)
+10. [Danksagungen](#danksagungen)
 
-/relay1 bis /relay6: Steuert die Relais.
-/ssrPower: Steuert die Heizleistung des SSR.
-/Wasserversorgung: Steuert die Wasserpumpe.
-/Boilerheizung: Steuert die Boilerheizung.
-/UVCLicht: Steuert das UVC-Licht.
-pressure: Sendet den aktuellen Druckwert, der den Tankfüllstand repräsentiert.
-Installation und Einrichtung
-Hardware-Vorbereitung: Stellen Sie sicher, dass Sie alle notwendigen Komponenten gemäß dem bereitgestellten Schaltplan angeschlossen haben.
-Software-Setup: Klonen Sie das GitHub-Projekt und installieren Sie alle erforderlichen Bibliotheken. Laden Sie den Code auf Ihren ESP32S3 hoch.
-WiFi-Konfiguration: Aktualisieren Sie die SSID und das Passwort im Code, um eine Verbindung zu Ihrem WiFi-Netzwerk herzustellen.
-MQTT-Konfiguration: Aktualisieren Sie die MQTT-Serveradresse und den Port im Code, um eine Verbindung zu Ihrem MQTT-Broker herzustellen.
-Weiterführende Ressourcen
-[MQTT-Protokoll](https://mqtt.org/)
-[ESP32S3-Dokumentation](https://www.espressif.com/en/products/socs/esp32-s3)
-[ArduinoOTA-Dokumentation](https://arduino-esp8266.readthedocs.io/en/latest/ota_updates/readme.html)
+---
+
+### Einführung
+
+Willkommen im Wiki des ESP32 Water Management Systems. Dieses System wurde entwickelt, um verschiedene Funktionen im Zusammenhang mit Wassermanagement, GPS-Tracking und Gerätesteuerung zu verwalten.
+
+---
+
+### Systemübersicht
+
+Das ESP32 Water Management System bietet eine integrierte Lösung für die Überwachung und Steuerung von Wassersystemen. Es verwendet den ESP32 Mikrocontroller, um Daten von verschiedenen Sensoren zu sammeln, Relais zu steuern und Daten über MQTT zu senden und zu empfangen.
+
+---
+
+### Installation und Setup
+
+#### Abhängigkeiten
+
+Bevor Sie mit der Installation beginnen, stellen Sie sicher, dass Sie alle benötigten Bibliotheken installiert haben. Eine Liste der Abhängigkeiten finden Sie im Abschnitt "Dependencies" der README.
+
+#### WiFi und MQTT Konfiguration
+
+Aktualisieren Sie die `ssid` und `password` Variablen mit Ihren WiFi-Anmeldedaten. Stellen Sie außerdem sicher, dass der `mqtt_server` auf die IP-Adresse Ihres MQTT-Brokers zeigt.
+
+#### GPS Modul Setup
+
+Das GPS-Modul sollte so positioniert werden, dass es eine klare Sicht auf den Himmel hat. Dies gewährleistet eine genaue Positionsbestimmung.
+
+---
+
+### Funktionsweise
+
+#### WiFi Verbindung
+
+Bei der Initialisierung versucht das System, eine Verbindung zum angegebenen WiFi-Netzwerk herzustellen.
+
+#### MQTT Kommunikation
+
+Nach dem Verbindungsaufbau mit dem WiFi-Netzwerk stellt das System eine Verbindung zum MQTT-Broker her und abonniert verschiedene Topics.
+
+#### GPS Tracking
+
+Das System liest GPS-Daten und filtert sie mit einem Kalman-Filter.
+
+#### Relaissteuerung
+
+Das System kann bis zu 6 Relais steuern, um verschiedene Geräte ein- oder auszuschalten.
+
+#### Temperatur- und Drucksensorik
+
+Das System liest Daten von einem DS18B20 Temperatursensor und einem Drucksensor.
+
+---
+
+### Web-Interface
+
+Das System verfügt über ein Web-Interface, über das Benutzer verschiedene Einstellungen anzeigen und ändern können.
+
+---
+
+### MQTT Topics und Nachrichten
+
+Eine detaillierte Liste der MQTT-Topics und der erwarteten Nachrichtenformate finden Sie im Abschnitt "MQTT Topics" der README.
+
+---
+
+### Fehlerbehebung
+
+Sollten Probleme auftreten, finden Sie im Abschnitt "Fehlerbehebung" der README eine Liste von häufigen Problemen und deren Lösungen.
+
+---
+
+### Beitragen
+
+Wenn Sie zum Projekt beitragen möchten, folgen Sie den Anweisungen im Abschnitt "Beitragen" der README.
+
+---
+
+### Lizenz
+
+Das Projekt steht unter der MIT-Lizenz. Weitere Details finden Sie im Abschnitt "Lizenz" der README.
+
+---
+
+### Danksagungen
+
+Ein besonderer Dank geht an die Open-Source-Community, die mit ihren Bibliotheken und Tools die Realisierung dieses Projekts ermöglicht hat.
